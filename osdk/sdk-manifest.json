@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-107-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic1075",
+  "ontologySha256": "44d5de1d9d132add13f5fc264359bf55ec026f89f2b1cb85b482bd2baac443c4",
+  "ontologyMetadataSha256": "b45d8bdda2cac94e2c1666338256b2471c6a02068a018b2bf9a775197831f637",
+  "sdkTreeSha256": "786f0f2c158acb8a17dff758d355d21d95144db7d52457ee5f686be46880fdc9",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "88c7e33eba971ca3db4db070f4c79eaa41f6b65e89aecbe1a67874c998d9bece"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "a3741dfff9ba695638990a3ecabcac33abfd00513ec016072c5dab779f305807"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "02ed309dac3be589ca69a1e6d2fed1f7815cac35cfa479ccae28ae20fb5f55e1"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceBatchPhase.ts",
+      "sha256": "bb82dc766b56f5d1f6bdbc999dd4f0a86c23db39da04848033c08b951c634263"
+    },
+    {
+      "path": "sdk/ontology/actions/flagPackagingDeviation.ts",
+      "sha256": "b82b557a25ba918b700492a0b6fe4a9aac86d952c819857c877cec0aa2aee81d"
+    },
+    {
+      "path": "sdk/ontology/actions/logProductionBatch.ts",
+      "sha256": "c8af392b3847ea1a181be1c3ce09a711138103ef8e443369ff70ef3ea19b408f"
+    },
+    {
+      "path": "sdk/ontology/actions/recordHaccpMonitoring.ts",
+      "sha256": "d3151be9c6062b31771fda31e2e0d77228c95da0172bca364c48656c3483bcf2"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleEquipmentMaintenance.ts",
+      "sha256": "0f3a0a2da809d78cd61772873e370e973fff0c7172a15eecc27fcee40cb2841e"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "584c055af211b99d6bcde0eabb3bd4747b4e9be206dc70cb9a815dcf5932253d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b6485188c552c17193e6e1d669c0d73d221f9d5439fed546ece12919e3cf6df8"
+    },
+    {
+      "path": "sdk/ontology/objects/EquipmentMaintenanceRecord.ts",
+      "sha256": "fb52519d6a01e9405076cceb8012c5babb5ad729b10edfbf7add79b48752ea75"
+    },
+    {
+      "path": "sdk/ontology/objects/HaccpControlPoint.ts",
+      "sha256": "2a2e7cf719457519306ca2cb7b02a95b991cf51efa7cefb0e2f4f68deabce390"
+    },
+    {
+      "path": "sdk/ontology/objects/PackagingUnit.ts",
+      "sha256": "740b665be56ec1a2f7ea0e78820bd26bc90aa308db0ae801800bbf8fb04e657c"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcessPhase.ts",
+      "sha256": "b5ab03d842aaef66458c67d39891d91b042071e26f16bc5514a89dd0ebe03463"
+    },
+    {
+      "path": "sdk/ontology/objects/ProductionBatch.ts",
+      "sha256": "3f901c1cc4fd473c3e62dc8e9e56558f769b7a113446636199ea24227c0a3d8d"
+    },
+    {
+      "path": "sdk/ontology/objects/RawMaterialLot.ts",
+      "sha256": "e8b9471c7396b7d0cddf3b85638e7c6588522eb71ca09fae9ae283aa8b5bd44f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
