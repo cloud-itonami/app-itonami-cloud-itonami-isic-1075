@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-1075
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.preparedmealsdishesmanufacturing.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-1075")
+  (:iri-base "https://itonami.cloud/ns/prepared-meals-dishes-manufacturing#")
+
+  (class :prepared-meals-dishes-manufacturing/ProductionBatch
+    (:extends [:kotoba/Resource])
+    (:implements [:prepared-meals-dishes-manufacturing/DomainGovernedArtifact])
+    (:primary-key :prepared-meals-dishes-manufacturing/batchId)
+    (:required [:prepared-meals-dishes-manufacturing/batchId :prepared-meals-dishes-manufacturing/productCode :prepared-meals-dishes-manufacturing/recipeVersion :prepared-meals-dishes-manufacturing/plannedQuantity :prepared-meals-dishes-manufacturing/actualYield :prepared-meals-dishes-manufacturing/batchStatus])
+    (:invariant "A batch may not advance to a phase whose predecessor has not been completed; cook phase requires all raw-material lots to have passed intake")
+    (:meaning "Enforces that a ProductionBatch transitions only through valid phase sequences (intake → prep → cook → chill/freeze → package → inspect → re"))
+
+  (class :prepared-meals-dishes-manufacturing/RawMaterialLot
+    (:extends [:kotoba/Resource])
+    (:implements [:prepared-meals-dishes-manufacturing/DomainGovernedArtifact])
+    (:primary-key :prepared-meals-dishes-manufacturing/lotId)
+    (:required [:prepared-meals-dishes-manufacturing/lotId :prepared-meals-dishes-manufacturing/materialName :prepared-meals-dishes-manufacturing/supplierCode :prepared-meals-dishes-manufacturing/quantityKg :prepared-meals-dishes-manufacturing/expiryDate :prepared-meals-dishes-manufacturing/intakeTemperatureCelsius :prepared-meals-dishes-manufacturing/inspectionResult :prepared-meals-dishes-manufacturing/batchId])
+    (:invariant "No batch may reach released status if any HaccpControlPoint linked to its process phases has compliant=false without a documented corrective")
+    (:meaning "Validates that every ProcessPhase in a cook-chill or cook-freeze batch has at least one associated HaccpControlPoint with compliant=true bef"))
+
+  (class :prepared-meals-dishes-manufacturing/ProcessPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:prepared-meals-dishes-manufacturing/DomainGovernedArtifact])
+    (:primary-key :prepared-meals-dishes-manufacturing/phaseId)
+    (:required [:prepared-meals-dishes-manufacturing/phaseId :prepared-meals-dishes-manufacturing/phaseName :prepared-meals-dishes-manufacturing/targetTemperatureCelsius :prepared-meals-dishes-manufacturing/actualTemperatureCelsius :prepared-meals-dishes-manufacturing/durationMinutes :prepared-meals-dishes-manufacturing/phaseStatus :prepared-meals-dishes-manufacturing/startedAt :prepared-meals-dishes-manufacturing/batchId :prepared-meals-dishes-manufacturing/maintenanceId])
+    (:invariant "A cook-chill batch phase must record actualTemperatureCelsius <= 5°C at completion; a cook-freeze phase must record <= -18°C.")
+    (:meaning "Ensures that chill and freeze phases maintain temperature within defined critical limits and that PackagingUnit storage conditions match the"))
+
+  (class :prepared-meals-dishes-manufacturing/HaccpControlPoint
+    (:extends [:kotoba/Resource])
+    (:implements [:prepared-meals-dishes-manufacturing/DomainGovernedArtifact])
+    (:primary-key :prepared-meals-dishes-manufacturing/ccpId)
+    (:required [:prepared-meals-dishes-manufacturing/ccpId :prepared-meals-dishes-manufacturing/hazardType :prepared-meals-dishes-manufacturing/criticalLimit :prepared-meals-dishes-manufacturing/measuredValue :prepared-meals-dishes-manufacturing/compliant :prepared-meals-dishes-manufacturing/correctiveAction :prepared-meals-dishes-manufacturing/monitoredAt :prepared-meals-dishes-manufacturing/phaseId])
+    (:invariant "No ProcessPhase may be marked in-progress if any EquipmentMaintenanceRecord for the associated equipment has status=overdue.")
+    (:meaning "Monitors EquipmentMaintenanceRecord status and flags overdue preventive or calibration maintenance that could compromise process-phase tempe"))
+
+  (class :prepared-meals-dishes-manufacturing/PackagingUnit
+    (:extends [:kotoba/Resource])
+    (:implements [:prepared-meals-dishes-manufacturing/DomainGovernedArtifact])
+    (:primary-key :prepared-meals-dishes-manufacturing/unitId)
+    (:required [:prepared-meals-dishes-manufacturing/unitId :prepared-meals-dishes-manufacturing/packagingMethod :prepared-meals-dishes-manufacturing/sealIntegrityResult :prepared-meals-dishes-manufacturing/metalDetectorResult :prepared-meals-dishes-manufacturing/netWeightGrams :prepared-meals-dishes-manufacturing/packagedAt :prepared-meals-dishes-manufacturing/storageCondition :prepared-meals-dishes-manufacturing/phaseId])
+    (:invariant "Every RawMaterialLot linked to a ProductionBatch must have inspectionResult=pass; lots with inspectionResult=fail must not be linked to any")
+    (:meaning "Maintains append-only traceability from each RawMaterialLot through every ProductionBatch that consumed it, ensuring lot-level recall capabi"))
+
+  (class :prepared-meals-dishes-manufacturing/EquipmentMaintenanceRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:prepared-meals-dishes-manufacturing/DomainGovernedArtifact])
+    (:primary-key :prepared-meals-dishes-manufacturing/maintenanceId)
+    (:required [:prepared-meals-dishes-manufacturing/maintenanceId :prepared-meals-dishes-manufacturing/equipmentName :prepared-meals-dishes-manufacturing/maintenanceType :prepared-meals-dishes-manufacturing/scheduledDate :prepared-meals-dishes-manufacturing/completedDate :prepared-meals-dishes-manufacturing/technicianId :prepared-meals-dishes-manufacturing/status])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A scheduled or completed maintenance event for plant equipment such as cook lines, blast chillers, freezers, or packaging lines."))
+
+  (relation :prepared-meals-dishes-manufacturing/batchContainsRawMaterial
+    (:from :prepared-meals-dishes-manufacturing/ProductionBatch)
+    (:to :prepared-meals-dishes-manufacturing/RawMaterialLot)
+    (:foreign-key :prepared-meals-dishes-manufacturing/batchId))
+
+  (relation :prepared-meals-dishes-manufacturing/batchHasProcessPhases
+    (:from :prepared-meals-dishes-manufacturing/ProductionBatch)
+    (:to :prepared-meals-dishes-manufacturing/ProcessPhase)
+    (:foreign-key :prepared-meals-dishes-manufacturing/batchId))
+
+  (relation :prepared-meals-dishes-manufacturing/processPhaseMonitorsHaccp
+    (:from :prepared-meals-dishes-manufacturing/ProcessPhase)
+    (:to :prepared-meals-dishes-manufacturing/HaccpControlPoint)
+    (:foreign-key :prepared-meals-dishes-manufacturing/phaseId))
+
+  (relation :prepared-meals-dishes-manufacturing/processPhaseProducesPackaging
+    (:from :prepared-meals-dishes-manufacturing/ProcessPhase)
+    (:to :prepared-meals-dishes-manufacturing/PackagingUnit)
+    (:foreign-key :prepared-meals-dishes-manufacturing/phaseId))
+
+  (relation :prepared-meals-dishes-manufacturing/equipmentMaintainsProcessPhase
+    (:from :prepared-meals-dishes-manufacturing/EquipmentMaintenanceRecord)
+    (:to :prepared-meals-dishes-manufacturing/ProcessPhase)
+    (:foreign-key :prepared-meals-dishes-manufacturing/maintenanceId))
+
+  (action :prepared-meals-dishes-manufacturing/log-production-batch
+    (:target :prepared-meals-dishes-manufacturing/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new production batch record with initial product code, recipe version, and planned quantity, setting status to intake."))
+
+  (action :prepared-meals-dishes-manufacturing/advance-batch-phase
+    (:target :prepared-meals-dishes-manufacturing/ProductionBatch)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition a production batch to the next process phase (prep → cook → chill/freeze → package → inspect), updating batch status accordingly."))
+
+  (action :prepared-meals-dishes-manufacturing/record-haccp-monitoring
+    (:target :prepared-meals-dishes-manufacturing/HaccpControlPoint)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a CCP monitoring event with measured value, compliance determination, and corrective action if needed."))
+
+  (action :prepared-meals-dishes-manufacturing/flag-packaging-deviation
+    (:target :prepared-meals-dishes-manufacturing/PackagingUnit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a packaged unit as non-compliant due to seal-integrity failure or metal-detection alert, triggering rework or rejection."))
+
+  (action :prepared-meals-dishes-manufacturing/schedule-equipment-maintenance
+    (:target :prepared-meals-dishes-manufacturing/EquipmentMaintenanceRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new maintenance record for plant equipment with type, scheduled date, and assigned technician."))
+
+)
