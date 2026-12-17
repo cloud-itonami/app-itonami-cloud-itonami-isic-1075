@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
+import type { Isic1075SchemeEntry } from './Isic1075SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RawMaterialLot {
+export namespace Isic1075Receipt {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'expiryDate'
     | 'governanceStatus'
-    | 'inspectionResult'
-    | 'intakeTemperatureCelsius'
-    | 'lotId'
-    | 'materialName'
-    | 'quantityKg'
-    | 'supplierCode'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly productionBatch: $SingleLinkAccessor<ProductionBatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1075SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,51 +64,45 @@ export namespace RawMaterialLot {
     /**
      *   property status: active
      *
-     *   display name: 'ExpiryDate'
-     */
-    readonly expiryDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InspectionResult'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inspectionResult: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IntakeTemperatureCelsius'
+     *   display name: 'ReceiptId'
      */
-    readonly intakeTemperatureCelsius: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lotId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialName'
+     *   display name: 'RootCid'
      */
-    readonly materialName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityKg'
+     *   display name: 'SchemeEntryId'
      */
-    readonly quantityKg: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplierCode'
+     *   display name: 'StorageBackend'
      */
-    readonly supplierCode: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -121,38 +115,44 @@ export namespace RawMaterialLot {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RawMaterialLot, RawMaterialLot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1075Receipt, Isic1075Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RawMaterialLot.Props = keyof RawMaterialLot.Props,
-  > = $Osdk.Instance<RawMaterialLot, OPTIONS, K>;
+    K extends keyof Isic1075Receipt.Props = keyof Isic1075Receipt.Props,
+  > = $Osdk.Instance<Isic1075Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RawMaterialLot.Props = keyof RawMaterialLot.Props,
+    K extends keyof Isic1075Receipt.Props = keyof Isic1075Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RawMaterialLot extends $ObjectTypeDefinition {
+export interface Isic1075Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RawMaterialLot';
-  primaryKeyApiName: 'lotId';
+  apiName: 'Isic1075Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RawMaterialLot.ObjectSet;
-    props: RawMaterialLot.Props;
-    linksType: RawMaterialLot.Links;
-    strictProps: RawMaterialLot.StrictProps;
-    requiredProps: 'lotId';
-    apiName: 'RawMaterialLot';
-    description: 'A specific lot of raw ingredient received at the plant, with traceability from supplier through intake inspection to batch consumption.';
-    displayName: 'Raw Material Lot';
+    objectSet: Isic1075Receipt.ObjectSet;
+    props: Isic1075Receipt.Props;
+    linksType: Isic1075Receipt.Links;
+    strictProps: Isic1075Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1075Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1075.';
+    displayName: 'ISIC-1075 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,24 +160,24 @@ export interface RawMaterialLot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      productionBatch: $ObjectMetadata.Link<ProductionBatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic1075SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'lotId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,51 +199,45 @@ export interface RawMaterialLot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpiryDate'
-       */
-      expiryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InspectionResult'
+       *   display name: 'OntologyVerificationState'
        */
-      inspectionResult: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IntakeTemperatureCelsius'
+       *   display name: 'ReceiptId'
        */
-      intakeTemperatureCelsius: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      lotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialName'
+       *   display name: 'RootCid'
        */
-      materialName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityKg'
+       *   display name: 'SchemeEntryId'
        */
-      quantityKg: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplierCode'
+       *   display name: 'StorageBackend'
        */
-      supplierCode: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,22 +250,28 @@ export interface RawMaterialLot extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RawMaterialLot';
+    rid: 'ri.Isic1075Receipt';
     status: 'ACTIVE';
-    titleProperty: 'lotId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RawMaterialLot = {
+export const Isic1075Receipt = {
   type: 'object',
-  apiName: 'RawMaterialLot',
+  apiName: 'Isic1075Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'lotId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RawMaterialLot',
+    rid: 'ri.Isic1075Receipt',
   },
-} satisfies RawMaterialLot & { internalDoNotUseMetadata: { rid: string } } as RawMaterialLot;
+} satisfies Isic1075Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1075Receipt;

@@ -1,22 +1,16 @@
-export {
-  advanceBatchPhase,
-  flagPackagingDeviation,
-  logProductionBatch,
-  recordHaccpMonitoring,
-  scheduleEquipmentMaintenance,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  EquipmentMaintenanceRecord,
-  HaccpControlPoint,
-  PackagingUnit,
-  ProcessPhase,
-  ProductionBatch,
-  RawMaterialLot,
+  RepositoryAnchor,
+  Isic1075ConceptNode,
+  Isic1075CrosswalkEdge,
+  Isic1075Receipt,
+  Isic1075SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
