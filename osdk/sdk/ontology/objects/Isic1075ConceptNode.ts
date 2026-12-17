@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcessPhase } from './ProcessPhase.js';
+import type { Isic1075SchemeEntry } from './Isic1075SchemeEntry.js';
+import type { Isic1075CrosswalkEdge } from './Isic1075CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,58 +16,60 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace HaccpControlPoint {
+export namespace Isic1075ConceptNode {
   export type PropertyKeys =
-    | 'ccpId'
-    | 'compliant'
-    | 'correctiveAction'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'criticalLimit'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hazardType'
-    | 'measuredValue'
-    | 'monitoredAt'
-    | 'phaseId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly processPhase: $SingleLinkAccessor<ProcessPhase>;
+    readonly crosswalkEdges: Isic1075CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1075SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CcpId'
+     *   display name: 'CanonicalLabel'
      */
-    readonly ccpId: $PropType['string'];
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Compliant'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly compliant: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CorrectiveAction'
+     *   display name: 'ClassificationCode'
      */
-    readonly correctiveAction: $PropType['string'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CriticalLimit'
-     */
-    readonly criticalLimit: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,27 +91,33 @@ export namespace HaccpControlPoint {
     /**
      *   property status: active
      *
-     *   display name: 'HazardType'
+     *   display name: 'HierarchyDepth'
      */
-    readonly hazardType: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasuredValue'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measuredValue: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MonitoredAt'
+     *   display name: 'ParentConceptCode'
      */
-    readonly monitoredAt: $PropType['timestamp'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +133,35 @@ export namespace HaccpControlPoint {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<HaccpControlPoint, HaccpControlPoint.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1075ConceptNode, Isic1075ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HaccpControlPoint.Props = keyof HaccpControlPoint.Props,
-  > = $Osdk.Instance<HaccpControlPoint, OPTIONS, K>;
+    K extends keyof Isic1075ConceptNode.Props = keyof Isic1075ConceptNode.Props,
+  > = $Osdk.Instance<Isic1075ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof HaccpControlPoint.Props = keyof HaccpControlPoint.Props,
+    K extends keyof Isic1075ConceptNode.Props = keyof Isic1075ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface HaccpControlPoint extends $ObjectTypeDefinition {
+export interface Isic1075ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'HaccpControlPoint';
-  primaryKeyApiName: 'ccpId';
+  apiName: 'Isic1075ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: HaccpControlPoint.ObjectSet;
-    props: HaccpControlPoint.Props;
-    linksType: HaccpControlPoint.Links;
-    strictProps: HaccpControlPoint.StrictProps;
-    requiredProps: 'ccpId';
-    apiName: 'HaccpControlPoint';
-    description: 'A Hazard Analysis and Critical Control Point monitoring record for a specific CCP in the manufacturing process, ensuring food-safety compliance.';
-    displayName: 'HACCP Control Point';
+    objectSet: Isic1075ConceptNode.ObjectSet;
+    props: Isic1075ConceptNode.Props;
+    linksType: Isic1075ConceptNode.Links;
+    strictProps: Isic1075ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic1075ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-1075 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,48 +169,49 @@ export interface HaccpControlPoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processPhase: $ObjectMetadata.Link<ProcessPhase, false>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic1075CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1075SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ccpId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CcpId'
+       *   display name: 'CanonicalLabel'
        */
-      ccpId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Compliant'
+       *   display name: 'CanonicalTargetId'
        */
-      compliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CorrectiveAction'
+       *   display name: 'ClassificationCode'
        */
-      correctiveAction: $PropertyDef<'string', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CriticalLimit'
-       */
-      criticalLimit: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,27 +233,33 @@ export interface HaccpControlPoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HazardType'
+       *   display name: 'HierarchyDepth'
        */
-      hazardType: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasuredValue'
+       *   display name: 'OntologyVerificationState'
        */
-      measuredValue: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MonitoredAt'
+       *   display name: 'ParentConceptCode'
        */
-      monitoredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +273,21 @@ export interface HaccpControlPoint extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.HaccpControlPoint';
+    rid: 'ri.Isic1075ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'ccpId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const HaccpControlPoint = {
+export const Isic1075ConceptNode = {
   type: 'object',
-  apiName: 'HaccpControlPoint',
+  apiName: 'Isic1075ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ccpId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.HaccpControlPoint',
+    rid: 'ri.Isic1075ConceptNode',
   },
-} satisfies HaccpControlPoint & { internalDoNotUseMetadata: { rid: string } } as HaccpControlPoint;
+} satisfies Isic1075ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic1075ConceptNode;
